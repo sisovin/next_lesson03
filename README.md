@@ -1,36 +1,136 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Next_Lesson03: Routing and Special Next.js Files
+
+## Overview
+
+This tutorial covers Next.js 13+ App Router implementation, including file-system based routing, special files, and API routes.
+
+## Project Structure
+
+```
+/next_lesson03
+├── app/
+│   ├── api/
+│   │   └── users/
+│   │       └── route.js         # API endpoints
+│   ├── components/
+│   │   ├── Navigation.js        # Navigation component
+│   │   └── LoadingSkeleton.js   # Loading state component
+│   ├── posts/
+│   │   ├── [postId]/
+│   │   │   ├── page.js         # Dynamic post page
+│   │   │   └── loading.js      # Post loading state
+│   │   ├── new/
+│   │   │   └── page.js         # New post form
+│   │   ├── error.js            # Error handling
+│   │   ├── loading.js          # Posts loading state
+│   │   ├── layout.js           # Posts layout
+│   │   └── page.js             # Posts list page
+│   ├── about/
+│   │   └── page.js             # About page
+│   ├── layout.js               # Root layout
+│   └── page.js                 # Home page
+```
+
+## Key Concepts
+
+### 1. File-System Based Routing
+
+- page.js - Creates route segment
+- layout.js - Shared layouts
+- loading.js - Loading UI
+- error.js - Error handling
+- `[postId]` - Dynamic routes
+
+### 2. API Routes
+
+- Supports HTTP methods: GET, POST, PUT, DELETE, PATCH, OPTIONS, HEAD
+- Route handlers in api directory
+- Response handling with proper status codes
+
+### 3. Special Files
+
+```markdown
+app/
+├── layout.js      # Root layout
+├── page.js        # Home page
+├── loading.js     # Loading UI
+├── error.js       # Error boundary
+└── not-found.js   # 404 page
+```
+
+### 4. Components
+
+- Navigation with `next/link`
+- Client-side components with 'use client'
+- Server components (default)
+
+## API Endpoints
+
+```javascript
+GET    /api/users          // Get all users
+GET    /api/users?id=1     // Get single user
+POST   /api/users          // Create user
+PUT    /api/users          // Update user
+PATCH  /api/users          // Partial update
+DELETE /api/users?id=1     // Delete user
+HEAD   /api/users          // Get headers
+OPTIONS /api/users         // Get allowed methods
+```
+
+## Key Features
+
+1. App Router implementation
+2. Dynamic routing
+3. Loading states
+4. Error boundaries
+5. API routes
+6. Layouts and templates
+7. Server and client components
+
+## Technologies Used
+
+- Next.js 13+
+- React
+- Tailwind CSS
+- TypeScript (optional)
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npx create-next-app@latest ./
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit `http://localhost:3000` to see the application.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Author
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**[Chieng Sisovin](https://github.com/sisovin)**
 
-## Learn More
+## GitHub Integration Steps
 
-To learn more about Next.js, take a look at the following resources:
+1. **Initialize Git Repository:**
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```sh
+   git init
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. **Add Remote Repository:**
 
-## Deploy on Vercel
+   ```sh
+   git remote add origin https://github.com/sisovin/next_lesson03.git
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. **Commit and Push Changes:**
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   ```sh
+   git add .
+   git commit -m "Initial commit the next_lesson03"
+   git push -u origin main
+   ```
+
+## License
+
+This project is open source and available under the MIT license.
+
